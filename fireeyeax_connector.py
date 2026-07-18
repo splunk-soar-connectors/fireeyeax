@@ -700,7 +700,7 @@ class FireeyeAxConnector(BaseConnector):
         self._username = config.get("username")
         self._password = config.get("password")
 
-        self._verify = config.get("verify_server_cert", False)
+        self._verify = config.get("verify_server_cert", True)
 
         return phantom.APP_SUCCESS
 

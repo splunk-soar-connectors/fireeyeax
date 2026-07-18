@@ -161,12 +161,16 @@ class FireeyeAxConnector(BaseConnector):
 
         # Get the parameter passed into the function that caused an octet-stream response
         # Many cases this will be a file download function
-        acq_id = action_params.get("uuid", "no_id")
+        acq_id = os.path.basename(str(action_params.get("uuid", "no_id")))
+        if not acq_id or not acq_id.strip("."):
+            acq_id = "no_id"
 
         # Set the file name for the vault
         filename = f"{acq_id}_artifacts.zip"
 
-        zip_file_path = f"{local_dir}/{filename}"
+        zip_file_path = os.path.realpath(os.path.join(local_dir, filename))
+        if os.path.dirname(zip_file_path) != os.path.realpath(local_dir):
+            return RetVal(action_result.set_status(phantom.APP_ERROR, "Invalid artifact filename"), None)
 
         if r.status_code == 200:
             try:

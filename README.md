@@ -1,7 +1,7 @@
 # Fireeye AX
 
 Publisher: Robert Drouin <br>
-Connector Version: 2.0.1 <br>
+Connector Version: 2.0.2 <br>
 Product Vendor: Fireeye <br>
 Product Name: Advanced Malware Analysis <br>
 Minimum Product Version: 6.0.0

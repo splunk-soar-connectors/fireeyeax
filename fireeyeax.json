@@ -7,7 +7,7 @@
     "logo": "logo_fireeyeax.svg",
     "logo_dark": "logo_fireeyeax_dark.svg",
     "product_name": "Advanced Malware Analysis",
-    "python_version": "3",
+    "python_version": "3.9, 3.13",
     "product_version_regex": ".*",
     "publisher": "Robert Drouin",
     "contributors": [
@@ -15,7 +15,7 @@
             "name": "Moshe Kaplan"
         }
     ],
-    "license": "Copyright (c) Robert Drouin, 2021-2025",
+    "license": "Copyright (c) Robert Drouin, 2021-2026",
     "app_version": "2.0.1",
     "utctime_updated": "2025-04-28T20:04:09.938482Z",
     "package_name": "phantom_fireeyeax",
@@ -41,6 +41,12 @@
             "data_type": "password",
             "required": true,
             "order": 2
+        },
+        "verify_server_cert": {
+            "description": "Verify the FireEye AX server TLS certificate",
+            "data_type": "boolean",
+            "default": true,
+            "order": 3
         }
     },
     "actions": [
@@ -1175,5 +1181,11 @@
             },
             "versions": "EQ(*)"
         }
-    ]
+    ],
+    "pip39_dependencies": {
+        "wheel": []
+    },
+    "pip313_dependencies": {
+        "wheel": []
+    }
 }

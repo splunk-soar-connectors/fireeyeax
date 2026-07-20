@@ -1,6 +1,6 @@
 # File: fireeyeax_connector.py
 #
-# Copyright (c) Robert Drouin, 2021-2025
+# Copyright (c) Robert Drouin, 2021-2026
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -161,12 +161,16 @@ class FireeyeAxConnector(BaseConnector):
 
         # Get the parameter passed into the function that caused an octet-stream response
         # Many cases this will be a file download function
-        acq_id = action_params.get("uuid", "no_id")
+        acq_id = os.path.basename(str(action_params.get("uuid", "no_id")))
+        if not acq_id or not acq_id.strip("."):
+            acq_id = "no_id"
 
         # Set the file name for the vault
         filename = f"{acq_id}_artifacts.zip"
 
-        zip_file_path = f"{local_dir}/{filename}"
+        zip_file_path = os.path.realpath(os.path.join(local_dir, filename))
+        if os.path.dirname(zip_file_path) != os.path.realpath(local_dir):
+            return RetVal(action_result.set_status(phantom.APP_ERROR, "Invalid artifact filename"), None)
 
         if r.status_code == 200:
             try:
@@ -696,7 +700,7 @@ class FireeyeAxConnector(BaseConnector):
         self._username = config.get("username")
         self._password = config.get("password")
 
-        self._verify = config.get("verify_server_cert", False)
+        self._verify = config.get("verify_server_cert", True)
 
         return phantom.APP_SUCCESS
 

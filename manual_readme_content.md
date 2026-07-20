@@ -1,5 +1,9 @@
 This app is used for detonating files and URLs on a Fireeye AX (Malware Analysis) console.
 
+TLS certificate verification is enabled by default. Install a CA-issued certificate on the
+appliance or add its issuing certificate to the SOAR trust store before connecting; disable
+verification only when an administrator has explicitly accepted that risk.
+
 **Permissions**
 
 To submit API requests from a remote system, you need a valid API user account on the appliance

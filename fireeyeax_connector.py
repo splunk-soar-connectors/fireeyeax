@@ -267,7 +267,7 @@ class FireeyeAxConnector(BaseConnector):
         resp_json = None
 
         try:
-            request_func = getattr(requests, "post")
+            request_func = requests.post
         except AttributeError:
             return RetVal(
                 action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
@@ -333,7 +333,7 @@ class FireeyeAxConnector(BaseConnector):
                 return RetVal(action_result.set_status(phantom.APP_ERROR, err_msg), resp_json)
 
             # If we are submitting a file for detonation we need to update the content-type
-            if "files" in list(kwargs.keys()) or FIREEYEAX_DETONATE_FILE_ENDPOINT == endpoint:
+            if "files" in list(kwargs.keys()) or endpoint == FIREEYEAX_DETONATE_FILE_ENDPOINT:
                 # Remove the Content-Type variable. Requests adds this automatically when uploading Files
                 del self._header["Content-Type"]
             # If we are downloading the artifact data from a submissions we need to update the content-type

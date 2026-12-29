@@ -54,14 +54,20 @@ class FireeyeAxConnector(BaseConnector):
         if parameter is not None:
             try:
                 if not float(parameter).is_integer():
-                    return action_result.set_status(phantom.APP_ERROR, VALID_INTEGER_MSG.format(key=key)), None
+                    return action_result.set_status(
+                        phantom.APP_ERROR, VALID_INTEGER_MSG.format(key=key)
+                    ), None
 
                 parameter = int(parameter)
             except:
-                return action_result.set_status(phantom.APP_ERROR, VALID_INTEGER_MSG.format(key=key)), None
+                return action_result.set_status(
+                    phantom.APP_ERROR, VALID_INTEGER_MSG.format(key=key)
+                ), None
 
             if parameter < 0:
-                return action_result.set_status(phantom.APP_ERROR, NON_NEGATIVE_INTEGER_MSG.format(key=key)), None
+                return action_result.set_status(
+                    phantom.APP_ERROR, NON_NEGATIVE_INTEGER_MSG.format(key=key)
+                ), None
 
         return phantom.APP_SUCCESS, parameter
 
@@ -97,7 +103,10 @@ class FireeyeAxConnector(BaseConnector):
             return RetVal(phantom.APP_SUCCESS, {})
 
         return RetVal(
-            action_result.set_status(phantom.APP_ERROR, f"Status code: {response.status_code}. Empty response and no information in the header"),
+            action_result.set_status(
+                phantom.APP_ERROR,
+                f"Status code: {response.status_code}. Empty response and no information in the header",
+            ),
             None,
         )
 
@@ -128,7 +137,12 @@ class FireeyeAxConnector(BaseConnector):
             resp_json = r.json()
         except Exception as e:
             err = self._get_error_message_from_exception(e)
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Unable to parse JSON response. {err}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Unable to parse JSON response. {err}"
+                ),
+                None,
+            )
 
         # Please specify the status codes here
         if 200 <= r.status_code < 399:
@@ -136,7 +150,9 @@ class FireeyeAxConnector(BaseConnector):
 
         # You should process the error returned in the json
         error_message = r.text.replace("{", "{{").replace("}", "}}")
-        message = f"Error from server. Status Code: {r.status_code} Data from server: {error_message}"
+        message = (
+            f"Error from server. Status Code: {r.status_code} Data from server: {error_message}"
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -155,7 +171,9 @@ class FireeyeAxConnector(BaseConnector):
             os.makedirs(local_dir)
         except Exception as e:
             err = self._get_error_message_from_exception(e)
-            return action_result.set_status(phantom.APP_ERROR, f"Unable to create temporary vault folder. {err}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Unable to create temporary vault folder. {err}"
+            )
 
         action_params = self.get_current_param()
 
@@ -170,7 +188,9 @@ class FireeyeAxConnector(BaseConnector):
 
         zip_file_path = os.path.realpath(os.path.join(local_dir, filename))
         if os.path.dirname(zip_file_path) != os.path.realpath(local_dir):
-            return RetVal(action_result.set_status(phantom.APP_ERROR, "Invalid artifact filename"), None)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, "Invalid artifact filename"), None
+            )
 
         if r.status_code == 200:
             try:
@@ -179,16 +199,30 @@ class FireeyeAxConnector(BaseConnector):
                     f.write(r.content)
             except Exception as e:
                 err = self._get_error_message_from_exception(e)
-                return RetVal(action_result.set_status(phantom.APP_ERROR, f"Unable to write zip file to disk. {err}"), None)
+                return RetVal(
+                    action_result.set_status(
+                        phantom.APP_ERROR, f"Unable to write zip file to disk. {err}"
+                    ),
+                    None,
+                )
             else:
                 try:
-                    vault_results = Vault.add_attachment(zip_file_path, self.get_container_id(), file_name=filename)
+                    vault_results = Vault.add_attachment(
+                        zip_file_path, self.get_container_id(), file_name=filename
+                    )
                     return RetVal(phantom.APP_SUCCESS, vault_results)
                 except Exception as e:
                     err = self._get_error_message_from_exception(e)
-                    return RetVal(action_result.set_status(phantom.APP_ERROR, f"Unable to store file in Phantom Vault. {err}"), None)
+                    return RetVal(
+                        action_result.set_status(
+                            phantom.APP_ERROR, f"Unable to store file in Phantom Vault. {err}"
+                        ),
+                        None,
+                    )
 
-        message = "Error from server. Status Code: {} Data from server: {}".format(r.status_code, r.text.replace("{", "{{").replace("}", "}}"))
+        message = "Error from server. Status Code: {} Data from server: {}".format(
+            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -235,7 +269,9 @@ class FireeyeAxConnector(BaseConnector):
         try:
             request_func = getattr(requests, "post")
         except AttributeError:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
+            )
 
         try:
             login_url = f"{self._base_url}{FIREEYEAX_LOGIN_ENDPOINT}"
@@ -264,20 +300,30 @@ class FireeyeAxConnector(BaseConnector):
             error_message = f"Error connecting to server. Invalid URL {login_url}"
             return RetVal(action_result.set_status(phantom.APP_ERROR, error_message), resp_json)
         except requests.exceptions.ConnectionError:
-            error_message = f"Error connecting to server. Connection Refused from the Server for {login_url}"
+            error_message = (
+                f"Error connecting to server. Connection Refused from the Server for {login_url}"
+            )
             return RetVal(action_result.set_status(phantom.APP_ERROR, error_message), resp_json)
         except requests.exceptions.InvalidSchema:
-            error_message = f"Error connecting to server. No connection adapters were found for {login_url}"
+            error_message = (
+                f"Error connecting to server. No connection adapters were found for {login_url}"
+            )
             return RetVal(action_result.set_status(phantom.APP_ERROR, error_message), resp_json)
         except Exception as e:
             err = self._get_error_message_from_exception(e)
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. {err}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. {err}"),
+                resp_json,
+            )
         else:
             # After we Login now proceed to call the endpoint we want
             try:
                 request_func = getattr(requests, method)
             except AttributeError:
-                return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json)
+                return RetVal(
+                    action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"),
+                    resp_json,
+                )
 
             # Create a URL to connect to
             try:
@@ -298,7 +344,12 @@ class FireeyeAxConnector(BaseConnector):
                 r = request_func(url, verify=self._verify, headers=self._header, **kwargs)
             except Exception as e:
                 err = self._get_error_message_from_exception(e)
-                return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. {err}"), resp_json)
+                return RetVal(
+                    action_result.set_status(
+                        phantom.APP_ERROR, f"Error Connecting to server. {err}"
+                    ),
+                    resp_json,
+                )
 
             else:
                 # Logout of the API.
@@ -319,7 +370,12 @@ class FireeyeAxConnector(BaseConnector):
 
                 except requests.exceptions.RequestException as e:
                     err = self._get_error_message_from_exception(e)
-                    return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. {err}"), resp_json)
+                    return RetVal(
+                        action_result.set_status(
+                            phantom.APP_ERROR, f"Error Connecting to server. {err}"
+                        ),
+                        resp_json,
+                    )
 
         return self._process_response(r, action_result)
 
@@ -359,13 +415,18 @@ class FireeyeAxConnector(BaseConnector):
         try:
             success, msg, vault_info = phantom_rules.vault_info(vault_id=vault_id)
         except:
-            return action_result.set_status(phantom.APP_ERROR, "Error occurred while fetching the vault information of the specified Vault ID")
+            return action_result.set_status(
+                phantom.APP_ERROR,
+                "Error occurred while fetching the vault information of the specified Vault ID",
+            )
 
         if not vault_info:
             try:
                 error_message = f"Error occurred while fetching the vault information of the Vault ID: {vault_id}"
             except:
-                error_message = "Error occurred while fetching the vault information of the specified Vault ID"
+                error_message = (
+                    "Error occurred while fetching the vault information of the specified Vault ID"
+                )
 
             return action_result.set_status(phantom.APP_ERROR, error_message)
 
@@ -373,7 +434,9 @@ class FireeyeAxConnector(BaseConnector):
         for item in vault_info:
             vault_path = item.get("path")
             if vault_path is None:
-                return action_result.set_status(phantom.APP_ERROR, "Could not find a path associated with the provided Vault ID")
+                return action_result.set_status(
+                    phantom.APP_ERROR, "Could not find a path associated with the provided Vault ID"
+                )
             try:
                 # Open the file
                 vault_file = open(vault_path, "rb")
@@ -381,17 +444,23 @@ class FireeyeAxConnector(BaseConnector):
                 files = {"file": (item["name"], vault_file)}
             except Exception as e:
                 error_message = self._get_error_message_from_exception(e)
-                return action_result.set_status(phantom.APP_ERROR, f"Unable to open vault file: {error_message}")
+                return action_result.set_status(
+                    phantom.APP_ERROR, f"Unable to open vault file: {error_message}"
+                )
 
         # Process parameters
         profile = param.get("profile")
         try:
             profile = [x.strip() for x in profile.split(",")]
         except Exception:
-            return action_result.set_status(phantom.APP_ERROR, f"Error occurred while processing the {PROFILE_ACTION_PARAM}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Error occurred while processing the {PROFILE_ACTION_PARAM}"
+            )
         profile = list([_f for _f in profile if _f])
         if not profile:
-            return action_result.set_status(phantom.APP_ERROR, f"Please provide a valid value for the {PROFILE_ACTION_PARAM}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Please provide a valid value for the {PROFILE_ACTION_PARAM}"
+            )
 
         # Get the other parameters and information
         priority = 0 if param["priority"].lower() == "normal" else 1
@@ -436,7 +505,9 @@ class FireeyeAxConnector(BaseConnector):
         endpoint = FIREEYEAX_DETONATE_FILE_ENDPOINT
 
         # make rest call
-        ret_val, response = self._make_rest_call(endpoint, action_result, method="post", files=files, data=data)
+        ret_val, response = self._make_rest_call(
+            endpoint, action_result, method="post", files=files, data=data
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -446,13 +517,17 @@ class FireeyeAxConnector(BaseConnector):
             resp_data = response[0]
         except Exception as e:
             err = self._get_error_message_from_exception(e)
-            return action_result.set_status(phantom.APP_ERROR, f"Error occurred while fetching data from API response. {err}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Error occurred while fetching data from API response. {err}"
+            )
 
         try:
             resp_data["submission_details"] = json.loads(resp_data["submission_details"])
         except Exception as e:
             err = self._get_error_message_from_exception(e)
-            return action_result.set_status(phantom.APP_ERROR, f"Error occurred while processing API response. {err}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Error occurred while processing API response. {err}"
+            )
 
         # Add the response into the data section
         if isinstance(resp_data, list):
@@ -478,19 +553,27 @@ class FireeyeAxConnector(BaseConnector):
         try:
             urls = [x.strip() for x in urls.split(",")]
         except Exception:
-            return action_result.set_status(phantom.APP_ERROR, f"Error occurred while processing the {URL_ACTION_PARAM}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Error occurred while processing the {URL_ACTION_PARAM}"
+            )
         urls = list([_f for _f in urls if _f])
         if not urls:
-            return action_result.set_status(phantom.APP_ERROR, f"Please provide a valid value for the {URL_ACTION_PARAM}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Please provide a valid value for the {URL_ACTION_PARAM}"
+            )
 
         profile = param.get("profile")
         try:
             profile = [x.strip() for x in profile.split(",")]
         except Exception:
-            return action_result.set_status(phantom.APP_ERROR, f"Error occurred while processing the {PROFILE_ACTION_PARAM}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Error occurred while processing the {PROFILE_ACTION_PARAM}"
+            )
         profile = list([_f for _f in profile if _f])
         if not profile:
-            return action_result.set_status(phantom.APP_ERROR, f"Please provide a valid value for the {PROFILE_ACTION_PARAM}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Please provide a valid value for the {PROFILE_ACTION_PARAM}"
+            )
 
         # Get the other parameters and information
         priority = 0 if param["priority"].lower() == "normal" else 1
@@ -526,7 +609,9 @@ class FireeyeAxConnector(BaseConnector):
         endpoint = FIREEYEAX_DETONATE_URL_ENDPOINT
 
         # make rest call
-        ret_val, response = self._make_rest_call(endpoint, action_result, method="post", data=json.dumps(data))
+        ret_val, response = self._make_rest_call(
+            endpoint, action_result, method="post", data=json.dumps(data)
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -540,13 +625,17 @@ class FireeyeAxConnector(BaseConnector):
             resp_data = response["entity"]["response"]
         except Exception as e:
             err = self._get_error_message_from_exception(e)
-            return action_result.set_status(phantom.APP_ERROR, f"Error occurred while fetching data from API response. {err}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Error occurred while fetching data from API response. {err}"
+            )
 
         try:
             resp_data[0]["submission_details"] = json.loads(resp_data[0]["submission_details"])
         except Exception as e:
             err = self._get_error_message_from_exception(e)
-            return action_result.set_status(phantom.APP_ERROR, f"Error occurred while processing API response. {err}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Error occurred while processing API response. {err}"
+            )
 
         if isinstance(resp_data, list):
             for alert in resp_data:
@@ -638,7 +727,9 @@ class FireeyeAxConnector(BaseConnector):
             resp_data["submission_details"] = json.loads(resp_data["submission_details"])
         except Exception as e:
             err = self._get_error_message_from_exception(e)
-            return action_result.set_status(phantom.APP_ERROR, f"Error occurred while processing API response. {err}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Error occurred while processing API response. {err}"
+            )
 
         action_result.add_data(response)
 
@@ -721,7 +812,9 @@ def main():
     argparser.add_argument("input_test_json", help="Input Test JSON file")
     argparser.add_argument("-u", "--username", help="username", required=False)
     argparser.add_argument("-p", "--password", help="password", required=False)
-    argparser.add_argument("-v", "--verify", action="store_true", help="verify", required=False, default=False)
+    argparser.add_argument(
+        "-v", "--verify", action="store_true", help="verify", required=False, default=False
+    )
 
     args = argparser.parse_args()
     session_id = None

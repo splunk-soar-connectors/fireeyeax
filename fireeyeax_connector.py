@@ -30,7 +30,7 @@ from phantom.base_connector import BaseConnector
 from phantom.vault import Vault
 
 # Usage of the consts file is recommended
-from fireeyeax_consts import *
+import fireeyeax_consts as consts
 
 
 class RetVal(tuple):
@@ -55,18 +55,18 @@ class FireeyeAxConnector(BaseConnector):
             try:
                 if not float(parameter).is_integer():
                     return action_result.set_status(
-                        phantom.APP_ERROR, VALID_INTEGER_MSG.format(key=key)
+                        phantom.APP_ERROR, consts.VALID_INTEGER_MSG.format(key=key)
                     ), None
 
                 parameter = int(parameter)
             except:
                 return action_result.set_status(
-                    phantom.APP_ERROR, VALID_INTEGER_MSG.format(key=key)
+                    phantom.APP_ERROR, consts.VALID_INTEGER_MSG.format(key=key)
                 ), None
 
             if parameter < 0:
                 return action_result.set_status(
-                    phantom.APP_ERROR, NON_NEGATIVE_INTEGER_MSG.format(key=key)
+                    phantom.APP_ERROR, consts.NON_NEGATIVE_INTEGER_MSG.format(key=key)
                 ), None
 
         return phantom.APP_SUCCESS, parameter
@@ -78,7 +78,7 @@ class FireeyeAxConnector(BaseConnector):
         :return: error message
         """
         err_code = None
-        err_message = ERR_MSG_UNAVAILABLE
+        err_message = consts.ERR_MSG_UNAVAILABLE
 
         self.error_print("Error occurred.", e)
         try:
@@ -274,7 +274,7 @@ class FireeyeAxConnector(BaseConnector):
             )
 
         try:
-            login_url = f"{self._base_url}{FIREEYEAX_LOGIN_ENDPOINT}"
+            login_url = f"{self._base_url}{consts.FIREEYEAX_LOGIN_ENDPOINT}"
 
             self.save_progress("AX Auth: Execute REST Call")
 
@@ -333,7 +333,10 @@ class FireeyeAxConnector(BaseConnector):
                 return RetVal(action_result.set_status(phantom.APP_ERROR, err_msg), resp_json)
 
             # If we are submitting a file for detonation we need to update the content-type
-            if "files" in list(kwargs.keys()) or endpoint == FIREEYEAX_DETONATE_FILE_ENDPOINT:
+            if (
+                "files" in list(kwargs.keys())
+                or endpoint == consts.FIREEYEAX_DETONATE_FILE_ENDPOINT
+            ):
                 # Remove the Content-Type variable. Requests adds this automatically when uploading Files
                 del self._header["Content-Type"]
             # If we are downloading the artifact data from a submissions we need to update the content-type
@@ -362,7 +365,7 @@ class FireeyeAxConnector(BaseConnector):
                 try:
                     self.save_progress("AX Logout: Execute REST Call")
 
-                    logout_url = f"{self._base_url}{FIREEYEAX_LOGOUT_ENDPOINT}"
+                    logout_url = f"{self._base_url}{consts.FIREEYEAX_LOGOUT_ENDPOINT}"
 
                     self.save_progress("AX Auth: Execute REST Call")
 
@@ -387,7 +390,7 @@ class FireeyeAxConnector(BaseConnector):
 
         params = {"duration": "2_hours"}
 
-        endpoint = FIREEYEAX_ALERTS_ENDPOINT
+        endpoint = consts.FIREEYEAX_ALERTS_ENDPOINT
 
         # make rest call
         ret_val, _ = self._make_rest_call(endpoint, action_result, params=params)
@@ -454,12 +457,14 @@ class FireeyeAxConnector(BaseConnector):
             profile = [x.strip() for x in profile.split(",")]
         except Exception:
             return action_result.set_status(
-                phantom.APP_ERROR, f"Error occurred while processing the {PROFILE_ACTION_PARAM}"
+                phantom.APP_ERROR,
+                f"Error occurred while processing the {consts.PROFILE_ACTION_PARAM}",
             )
         profile = list([_f for _f in profile if _f])
         if not profile:
             return action_result.set_status(
-                phantom.APP_ERROR, f"Please provide a valid value for the {PROFILE_ACTION_PARAM}"
+                phantom.APP_ERROR,
+                f"Please provide a valid value for the {consts.PROFILE_ACTION_PARAM}",
             )
 
         # Get the other parameters and information
@@ -468,7 +473,9 @@ class FireeyeAxConnector(BaseConnector):
 
         timeout = param.get("timeout")
         # Validate 'timeout' action parameter
-        ret_val, timeout = self._validate_integer(action_result, timeout, TIMEOUT_ACTION_PARAM)
+        ret_val, timeout = self._validate_integer(
+            action_result, timeout, consts.TIMEOUT_ACTION_PARAM
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
 
@@ -502,7 +509,7 @@ class FireeyeAxConnector(BaseConnector):
         # Need to stringify the options parameter
         data = {"options": json.dumps(options)}
 
-        endpoint = FIREEYEAX_DETONATE_FILE_ENDPOINT
+        endpoint = consts.FIREEYEAX_DETONATE_FILE_ENDPOINT
 
         # make rest call
         ret_val, response = self._make_rest_call(
@@ -554,12 +561,12 @@ class FireeyeAxConnector(BaseConnector):
             urls = [x.strip() for x in urls.split(",")]
         except Exception:
             return action_result.set_status(
-                phantom.APP_ERROR, f"Error occurred while processing the {URL_ACTION_PARAM}"
+                phantom.APP_ERROR, f"Error occurred while processing the {consts.URL_ACTION_PARAM}"
             )
         urls = list([_f for _f in urls if _f])
         if not urls:
             return action_result.set_status(
-                phantom.APP_ERROR, f"Please provide a valid value for the {URL_ACTION_PARAM}"
+                phantom.APP_ERROR, f"Please provide a valid value for the {consts.URL_ACTION_PARAM}"
             )
 
         profile = param.get("profile")
@@ -567,12 +574,14 @@ class FireeyeAxConnector(BaseConnector):
             profile = [x.strip() for x in profile.split(",")]
         except Exception:
             return action_result.set_status(
-                phantom.APP_ERROR, f"Error occurred while processing the {PROFILE_ACTION_PARAM}"
+                phantom.APP_ERROR,
+                f"Error occurred while processing the {consts.PROFILE_ACTION_PARAM}",
             )
         profile = list([_f for _f in profile if _f])
         if not profile:
             return action_result.set_status(
-                phantom.APP_ERROR, f"Please provide a valid value for the {PROFILE_ACTION_PARAM}"
+                phantom.APP_ERROR,
+                f"Please provide a valid value for the {consts.PROFILE_ACTION_PARAM}",
             )
 
         # Get the other parameters and information
@@ -585,7 +594,9 @@ class FireeyeAxConnector(BaseConnector):
 
         timeout = param.get("timeout")
         # Validate 'timeout' action parameter
-        ret_val, timeout = self._validate_integer(action_result, timeout, TIMEOUT_ACTION_PARAM)
+        ret_val, timeout = self._validate_integer(
+            action_result, timeout, consts.TIMEOUT_ACTION_PARAM
+        )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
 
@@ -606,7 +617,7 @@ class FireeyeAxConnector(BaseConnector):
             "timeout": timeout,
         }
 
-        endpoint = FIREEYEAX_DETONATE_URL_ENDPOINT
+        endpoint = consts.FIREEYEAX_DETONATE_URL_ENDPOINT
 
         # make rest call
         ret_val, response = self._make_rest_call(
@@ -662,7 +673,7 @@ class FireeyeAxConnector(BaseConnector):
         # Add parameter to get more information on the report
         params["info_level"] = "extended" if param.get("extended", False) else "normal"
 
-        endpoint = FIREEYEAX_GET_RESULTS_ENDPOINT.format(submission_id=id)
+        endpoint = consts.FIREEYEAX_GET_RESULTS_ENDPOINT.format(submission_id=id)
 
         # make rest call
         ret_val, response = self._make_rest_call(endpoint, action_result, params=params)
@@ -687,7 +698,7 @@ class FireeyeAxConnector(BaseConnector):
         # Required values can be accessed directly
         uuid = param.get("uuid")
 
-        endpoint = FIREEYEAX_SAVE_ARTIFACTS_ENDPOINT.format(uuid=uuid)
+        endpoint = consts.FIREEYEAX_SAVE_ARTIFACTS_ENDPOINT.format(uuid=uuid)
 
         # make rest call
         ret_val, response = self._make_rest_call(endpoint, action_result, get_file=True)
@@ -713,7 +724,7 @@ class FireeyeAxConnector(BaseConnector):
         # Required values can be accessed directly
         id = param.get("id")
 
-        endpoint = FIREEYEAX_GET_STATUS_ENDPOINT.format(submission_id=id)
+        endpoint = consts.FIREEYEAX_GET_STATUS_ENDPOINT.format(submission_id=id)
 
         # make rest call
         ret_val, response = self._make_rest_call(endpoint, action_result)
@@ -740,7 +751,7 @@ class FireeyeAxConnector(BaseConnector):
         # Set default
         code = "0"
         try:
-            code = FIREEYEAX_APPLICATION_CODES[application]
+            code = consts.FIREEYEAX_APPLICATION_CODES[application]
         except KeyError:
             self.save_progress(
                 "Could not find the specified application in the available application list. Reverting to Default application code 0"
@@ -784,7 +795,7 @@ class FireeyeAxConnector(BaseConnector):
         # Check to see which instance the user selected. Use the appropriate URL.
         base_url = config.get("base_url").strip("/")
 
-        self._base_url = f"{base_url}/{FIREEYEAX_API_PATH}"
+        self._base_url = f"{base_url}/{consts.FIREEYEAX_API_PATH}"
 
         self._header = {"Content-Type": "application/json", "Accept": "application/json"}
 

@@ -16,8 +16,8 @@
         }
     ],
     "license": "Copyright (c) Robert Drouin, 2021-2026",
-    "app_version": "3.0.0",
-    "utctime_updated": "2026-07-31T17:01:00.206025Z",
+    "app_version": "3.0.1",
+    "utctime_updated": "2026-12-31T04:18:24.888212Z",
     "package_name": "phantom_fireeyeax",
     "main_module": "fireeyeax_connector.py",
     "min_phantom_version": "7.0.0",

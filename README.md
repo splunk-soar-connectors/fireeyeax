@@ -4,7 +4,7 @@ Publisher: Robert Drouin <br>
 Connector Version: 3.0.0 <br>
 Product Vendor: Fireeye <br>
 Product Name: Advanced Malware Analysis <br>
-Minimum Product Version: 6.0.0
+Minimum Product Version: 7.0.0
 
 This app provides connectivity to the Fireeye Advanced Malware Analysis tool
 

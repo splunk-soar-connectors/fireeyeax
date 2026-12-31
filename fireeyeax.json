@@ -7,7 +7,7 @@
     "logo": "logo_fireeyeax.svg",
     "logo_dark": "logo_fireeyeax_dark.svg",
     "product_name": "Advanced Malware Analysis",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "product_version_regex": ".*",
     "publisher": "Robert Drouin",
     "contributors": [
@@ -20,7 +20,7 @@
     "utctime_updated": "2026-07-31T17:01:00.206025Z",
     "package_name": "phantom_fireeyeax",
     "main_module": "fireeyeax_connector.py",
-    "min_phantom_version": "6.0.0",
+    "min_phantom_version": "7.0.0",
     "fips_compliant": false,
     "app_wizard_version": "1.0.0",
     "configuration": {
@@ -1182,9 +1182,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": []
-    },
     "pip313_dependencies": {
         "wheel": []
     }

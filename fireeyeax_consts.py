@@ -1,4 +1,4 @@
-# File: fireeyeax_consts.py
+# This source file is fireeyeax_consts.py.
 #
 # Copyright (c) Robert Drouin, 2021-2026
 #
@@ -20,13 +20,11 @@ FIREEYEAX_LOGIN_ENDPOINT = "auth/login"
 FIREEYEAX_LOGOUT_ENDPOINT = "auth/logout"
 FIREEYEAX_ALERTS_ENDPOINT = "alerts"
 FIREEYEAX_DETONATE_FILE_ENDPOINT = "submissions"
-# Alterative Endpoint. Acts exactly the same as the submissions endpoint
-# FIREEYEAX_DETONATE_FILE_ENDPOINT = "submissions/file"
+# The alternative submissions/file endpoint behaves like the submissions endpoint.
 FIREEYEAX_DETONATE_URL_ENDPOINT = "submissions/url"
 FIREEYEAX_GET_STATUS_ENDPOINT = "submissions/status/{submission_id}"
 FIREEYEAX_GET_RESULTS_ENDPOINT = "submissions/results/{submission_id}"
 FIREEYEAX_SAVE_ARTIFACTS_ENDPOINT = "artifacts/{uuid}"
-# FIREEYEAX_GET_CONFIG_ENDPOINT = "config"
 
 # Application codes
 # Application codes allow for the specific application to be used for the analysis

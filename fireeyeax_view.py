@@ -1,4 +1,4 @@
-# File: fireeyeax_view.py
+# This source file is fireeyeax_view.py.
 #
 # Copyright (c) Robert Drouin, 2021-2026
 #

@@ -1,4 +1,4 @@
-# File: fireeyeax_connector.py
+# This source file is fireeyeax_connector.py.
 #
 # Copyright (c) Robert Drouin, 2021-2026
 #
@@ -813,10 +813,7 @@ class FireeyeAxConnector(BaseConnector):
 
 
 def main():
-    # import pudb
     import argparse
-
-    # pudb.set_trace()
 
     argparser = argparse.ArgumentParser()
 

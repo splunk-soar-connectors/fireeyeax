@@ -59,7 +59,7 @@ class FireeyeAxConnector(BaseConnector):
                     ), None
 
                 parameter = int(parameter)
-            except:
+            except BaseException:
                 return action_result.set_status(
                     phantom.APP_ERROR, consts.VALID_INTEGER_MSG.format(key=key)
                 ), None
@@ -123,7 +123,7 @@ class FireeyeAxConnector(BaseConnector):
             split_lines = error_text.split("\n")
             split_lines = [x.strip() for x in split_lines if x.strip()]
             error_text = "\n".join(split_lines)
-        except:
+        except BaseException:
             error_text = "Cannot parse error details"
 
         message = f"Status Code: {status_code}. Data from server:\n{error_text}\n"
@@ -328,7 +328,7 @@ class FireeyeAxConnector(BaseConnector):
             # Create a URL to connect to
             try:
                 url = f"{self._base_url}{endpoint}"
-            except:
+            except BaseException:
                 err_msg = "Failed to parse the url"
                 return RetVal(action_result.set_status(phantom.APP_ERROR, err_msg), resp_json)
 
@@ -417,7 +417,7 @@ class FireeyeAxConnector(BaseConnector):
         # Get vault info from the vauld_id parameter
         try:
             success, msg, vault_info = phantom_rules.vault_info(vault_id=vault_id)
-        except:
+        except BaseException:
             return action_result.set_status(
                 phantom.APP_ERROR,
                 "Error occurred while fetching the vault information of the specified Vault ID",
@@ -426,7 +426,7 @@ class FireeyeAxConnector(BaseConnector):
         if not vault_info:
             try:
                 error_message = f"Error occurred while fetching the vault information of the Vault ID: {vault_id}"
-            except:
+            except BaseException:
                 error_message = (
                     "Error occurred while fetching the vault information of the specified Vault ID"
                 )
